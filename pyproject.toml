@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventree-accounting-plugin"
+version = "0.1.0"
+description = "Persist Apache Fineract connection and GL automation settings for InvenTree accounting integrations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Wilfred Kigenyi" }]
+keywords = ["inventree", "inventree-plugin", "fineract", "accounting"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business",
+]
+dependencies = [
+  "inventree>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/wkigenyi/inventreeAccountingPlugin"
+Repository = "https://github.com/wkigenyi/inventreeAccountingPlugin"
+Issues = "https://github.com/wkigenyi/inventreeAccountingPlugin/issues"
+
+[project.entry-points."inventree_plugins"]
+InvenTreeAccountingPlugin = "inventree_accounting_plugin.core:InvenTreeAccountingPlugin"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inventree_accounting_plugin*"]
